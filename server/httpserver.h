@@ -12,6 +12,7 @@
 #include <QStandardPaths>
 #include <QFile>
 #include <QDir>
+#include "../routes/categoryroutes.h"
 
 class HttpServer : public QObject
 {
@@ -24,6 +25,7 @@ signals:
 
 private:
     QHttpServer server;
+    CategoryRoutes m_Category;
 };
 
 #endif // HTTPSERVER_H

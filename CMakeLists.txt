@@ -16,9 +16,12 @@ message(STATUS "Detected Qt major version: ${QT_VERSION_MAJOR}")
 
 add_executable(amazonApi
   main.cpp
-  httpserver.h httpserver.cpp
+  server/httpserver.h server/httpserver.cpp
   controller/categorycontroller.h controller/categorycontroller.cpp
   routes/categoryroutes.h routes/categoryroutes.cpp
+
+  models/categoryrepository.h models/categoryrepository.cpp
+  server/databasemanager.h server/databasemanager.cpp
 )
 target_link_libraries(amazonApi Qt${QT_VERSION_MAJOR}::Core
                                 Qt${QT_VERSION_MAJOR}::Sql

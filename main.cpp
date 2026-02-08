@@ -1,4 +1,5 @@
 #include <QCoreApplication>
+#include "server/httpserver.h"
 #include "routes/categoryroutes.h"
 #include <QDebug>
 #include <QHttpServer>
@@ -20,6 +21,8 @@ int main(int argc, char *argv[])
     quint16 port = tcpserver->serverPort();
     tcpserver.release();
 
+    HttpServer server;
+    server.start();
     qDebug() << QCoreApplication::translate(
                     "QHttpServerExample",
                     "Running on http://127.0.0.1:%1/ (Press CTRL+C to quit)")
