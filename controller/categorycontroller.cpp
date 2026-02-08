@@ -9,15 +9,14 @@ CategoryController::CategoryController(QObject *parent)
 
 QJsonObject CategoryController::list()
 {
-    return {
-            {"success", true},
-        {"data", QJsonArray{"Drama", "Fantasy", "Sci-fi"}}
-    };
+    return { {"success", true},{"data", QJsonArray{"Drama", "Fantasy", "Sci-fi"}}};
 }
 
 QJsonObject CategoryController::get(int id)
 {
-    return {{"id", id}, {"name", "Category #" + QString::number(id)}};
+    return {
+        {"success", true},
+        {"data",QJsonArray{ QJsonObject { {"id" , id}, {"name" , "Category #" + QString::number(id)}}}}};
 }
 
 QJsonObject CategoryController::create(const QHttpServerRequest &req)
@@ -29,12 +28,12 @@ QJsonObject CategoryController::create(const QHttpServerRequest &req)
 QJsonObject CategoryController::update(int id, const QHttpServerRequest &req)
 {
     return {
-        {"updated_id", id},
-        {"data", QJsonDocument::fromJson(req.body()).object()}
+        {"success", true},
+        {"data", QJsonObject{{"updated_id", id},{"data", QJsonDocument::fromJson(req.body()).object()}}}
     };
 }
 
 QJsonObject CategoryController::remove(int id)
 {
-    return {{"removed", id}};
+    return {{"success", true},{"data", QJsonArray{{"removed", id}}}};
 }
